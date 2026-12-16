@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ```bash
 bun dev          # Start development server
-bun build        # Production build
+bun run build        # Production build
 bun preview      # Build and start production server
 bun lint         # Run Biome linter
 bun format       # Format code with Biome

@@ -1,23 +1,27 @@
-# next-template
+# Andrés Martínez
 
-A Next.js 13 template for building apps with Radix UI and Tailwind CSS.
+My personal site and blog, built with Next.js, TypeScript, Tailwind CSS and MDX.
 
-## Usage
+![The homepage with my introduction and how I got into programming](.github/home.png)
 
-```bash
-npx create-next-app -e https://github.com/shadcn/next-template
+## Run locally
+
+Install [Bun](https://bun.sh/) and create an empty [Neon](https://neon.com/) database for blog view counts.
+
+```sh
+bun install
+cp .env.example .env
 ```
 
-## Features
+Set `STORAGE_DATABASE_URL` in `.env` to the Neon connection string. Then apply the migration and start the site:
 
-- Radix UI Primitives
-- Tailwind CSS
-- Fonts with `next/font`
-- Icons from [Lucide](https://lucide.dev)
-- Dark mode with `next-themes`
-- Automatic import sorting with `@ianvs/prettier-plugin-sort-imports`
-- Tailwind CSS class sorting, merging and linting.
+```sh
+bunx drizzle-kit migrate
+bun run dev
+```
+
+Open [localhost:3000](http://localhost:3000).
 
 ## License
 
-Licensed under the [MIT license](https://github.com/shadcn/ui/blob/main/LICENSE.md).
+The code is [MIT licensed](LICENSE). The writing and personal assets are excluded.
