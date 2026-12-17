@@ -20,7 +20,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
           "[text-rendering:geometricPrecision]",
         )}
       >
-        <main className="flex-1 pt-24 container px-4">{children}</main>
+        <div className="container flex-1 px-4 pt-12 md:pt-20">{children}</div>
         <Footer />
 
         <SpeedInsights />

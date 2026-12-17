@@ -16,7 +16,7 @@
   letter-spacing: 0;
   opacity: 0.3;
   position: absolute;
-  bottom: calc(-1 * var(--footer-text-size) / 1.6);
+  bottom: calc(-1 * var(--footer-text-size) / 2.8);
 }
 
 .footer-grid {

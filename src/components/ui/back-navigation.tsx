@@ -13,7 +13,7 @@ export default function BackNavigation({ children, ...props }: Props) {
     <Link
       {...props}
       className={cn(
-        "flex items-center gap-2 text-[13px] text-neutral-500 italic",
+        "flex items-center gap-2 text-[13px] text-neutral-400 italic",
         props.className,
       )}
     >

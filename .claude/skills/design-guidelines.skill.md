@@ -35,7 +35,9 @@
 
 ## Spacing
 
-- Between sections: `mt-12`
+- Between sections: `mt-12` or `space-y-12`
+- Home: stack labels above content with `gap-3`; from `md`, use `grid-cols-[8rem_1fr] gap-6` and align labels with the first line.
+- Use `leading-6` for prose and `text-[13px] leading-5` for project descriptions. Separate project rows with `divide-neutral-800`.
 - Between paragraphs: `mt-4`
 - Container max-width: `768px` (already configured)
 

@@ -7,6 +7,7 @@ import {
   type Variants,
 } from "motion/react";
 import { cn } from "~/lib/utils";
+import { A_PATH, M_PATH } from "./signature-paths";
 
 const PATH_DURATIONS = [1.5, 2] as const;
 
@@ -15,13 +16,7 @@ const PATH_EASINGS: Easing[] = [
   [0.22, 0.03, 0.26, 1],
 ];
 
-const PATH_DELAYS = PATH_DURATIONS.reduce<number[]>(
-  (acc, _, i) => [
-    ...acc,
-    i === 0 ? 0 : acc[i - 1] + PATH_DURATIONS[i - 1],
-  ],
-  [],
-);
+const PATH_DELAYS = [0, PATH_DURATIONS[0]];
 
 const container: Variants = {
   initial: {},
@@ -47,14 +42,6 @@ const createDrawVariant = (index: number): Variants => ({
   },
 });
 
-// Cursive A: ascending left stroke → peak → descending right stroke → crossbar loop → ligature to M
-const A_PATH =
-  "M 25 155 C 30 120 50 45 85 25 C 100 18 110 22 118 50 C 128 85 132 125 128 150 C 126 158 100 130 88 120 C 100 115 135 130 155 152";
-
-// Cursive M: two humps from ligature point → trailing flourish
-const M_PATH =
-  "M 155 152 C 160 120 172 55 188 35 C 195 28 200 35 205 55 C 212 85 216 125 218 148 C 222 120 234 60 250 40 C 257 33 262 38 266 55 C 273 85 278 130 282 155 C 288 165 305 158 335 142";
-
 export type SignatureProps = SVGMotionProps<SVGSVGElement>;
 
 export const Signature = ({ className, ...props }: SignatureProps) => (
@@ -63,12 +50,13 @@ export const Signature = ({ className, ...props }: SignatureProps) => (
     fill="none"
     stroke="currentColor"
     xmlns="http://www.w3.org/2000/svg"
-    className={cn("h-auto w-full overflow-hidden drop-shadow-md", className)}
+    className={cn("h-auto w-full overflow-hidden", className)}
     variants={container}
     initial="initial"
     animate="animate"
     {...props}
   >
+    <title>Andrés Martínez</title>
     {/* Ghost paths (faint background guides) */}
     <path
       d={A_PATH}

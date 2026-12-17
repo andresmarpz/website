@@ -1,95 +1,156 @@
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import BlogList from "~/components/blog/blog-list";
+import { A_PATH, M_PATH } from "~/components/signature-paths";
 import Anchor from "~/components/ui/anchor";
 
+const title = "Andrés Martínez · Software engineer";
+const description =
+  "I’m a software engineer in Uruguay. I build developer tools at Vizit and work on desktop apps and tools for coding agents.";
+
 export const metadata = {
-  title: "Andrés Martínez",
+  title,
+  description,
+  openGraph: { title, description, type: "website", url: "https://andrs.me" },
 };
+
+const projects = [
+  [
+    "sandcastle",
+    "https://sandcastle.run",
+    "Desktop workspaces for coding agents with Git worktrees and built-in terminals.",
+  ],
+  [
+    "sidetab",
+    "https://github.com/andresmarpz/sidetab",
+    "Use an Android tablet as a second Mac display over Wi-Fi or USB.",
+  ],
+  [
+    "luma",
+    "https://github.com/andresmarpz/luma",
+    "Live color grading and exposure controls for the Insta360 Link 2C on macOS.",
+  ],
+  [
+    "greyscreen",
+    "https://greyscreen.app",
+    "Records League of Legends matches so you can replay each death and clip highlights.",
+  ],
+];
+
+const row = "grid gap-3 md:grid-cols-[8rem_1fr] md:gap-6";
 
 export default function Home() {
   return (
-    <main className="mb-32 text-neutral-400">
-      <h1 className='text-sm font-medium text-stone-100 [font-feature-setting:"kern","calt","case"] motion-safe:fade-in'>
-        Andrés Martínez
-      </h1>
-      <p className="text-neutral-500">canelones, uy.</p>
-
-      <section className="mt-6">
-        <p>
-          I&apos;m a Software Engineer passionate about user interfaces and
-          developer tooling. Now pursuing skill in design, experimenting with
-          interactions and experiences. Driven by the tiny details, while
-          mastering the web one step at a time.
-        </p>
-        <p className="mt-4">
-          Working as a Senior Software Developer at{" "}
-          <Anchor href="https://qubika.com" target="_blank">
-            Qubika
-          </Anchor>
-          . Studying Information Systems and Technologies at{" "}
-          <Anchor href="https://www.ort.edu.uy/" target="_blank">
-            ORT University
-          </Anchor>
-          .
-        </p>
-      </section>
-
-      <section className="mt-12">
-        <h2 className="mt-12 text-neutral-100">me</h2>
-        <p className="mt-2">
-          Started programming at age 13, curious about Minecraft server plugins,
-          learned Java and began experimenting, recreated a few of the most
-          popular game-modes on servers at the time to sell on online forums.
-        </p>
-        <p className="mt-4">
-          Years passed by and I fell for the web platform. The power to craft
-          something that can be accessed anywhere, anytime, is just fascinating.
-          Creating websites that feel polished and cared for gives me a joy that
-          I can&apos;t ever get enough of.
-        </p>
-      </section>
-
-      {/* <section className="mt-12">
-        <h2 className="mt-12 text-neutral-100">work</h2>
-        <p className="mt-2">building in progress.</p>
-      </section> */}
-
-      <section className="mt-12">
-        <Link href="/blog">
-          <h2 className="text-neutral-100">writing</h2>
+    <main className="mb-16 space-y-12 px-1 text-neutral-400 leading-6 sm:px-0">
+      <header className="flex items-center justify-between md:grid md:grid-cols-[8rem_1fr] md:gap-6">
+        <Link
+          href="/craft/signature"
+          aria-label="View my animated signature"
+          className="order-last w-16 text-stone-300 transition-colors hover:text-stone-100 md:order-first"
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 360 180"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d={A_PATH} />
+            <path d={M_PATH} />
+          </svg>
         </Link>
-        <p className="mt-2">
-          I write about things I&apos;m learning, my experiences and thoughts on
-          design and technology.
-        </p>
-        <div className="py-4">
+        <div>
+          <h1 className="font-medium text-lg text-stone-100 tracking-tight">
+            Andrés Martínez
+          </h1>
+          <p className="text-[13px]">software engineer · uruguay</p>
+        </div>
+      </header>
+      <section className={row}>
+        <h2 className="text-neutral-100">now</h2>
+        <div className="space-y-4 text-pretty">
+          <p>
+            I’m a senior software engineer at{" "}
+            <Anchor href="https://www.vizit.com">Vizit</Anchor>. I built our
+            public API, developer docs and integrations pages.
+          </p>
+          <p>
+            I’m building a toolkit for the coding agents I use every day. They
+            check my open pull requests and update my knowledge base as the code
+            changes.
+          </p>
+        </div>
+      </section>
+      <section className={row}>
+        <h2 className="text-neutral-100">before</h2>
+        <div className="space-y-4 text-pretty">
+          <p>
+            At <Anchor href="https://qubika.com">Qubika</Anchor>, I led the
+            build and launch of Income Lab’s Realtime AI Scribe. It turns live
+            Zoom meetings into structured financial data for advisors.
+          </p>
+          <p>
+            I started programming at 13. I wrote Minecraft server plugins in
+            Java and sold game modes on forums.
+          </p>
+        </div>
+      </section>
+      <section className={row}>
+        <h2 className="text-neutral-100 md:pt-4">projects</h2>
+        <div>
+          <ul className="divide-y divide-neutral-800 border-neutral-800 border-y">
+            {projects.map(([name, href, summary]) => (
+              <li key={name}>
+                <a
+                  href={href}
+                  className="group grid gap-1 py-4 text-pretty sm:grid-cols-[8rem_1fr] sm:gap-4"
+                >
+                  <span className="flex items-center gap-1 self-start text-stone-300 transition-colors group-hover:text-stone-100">
+                    {name}
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      size={14}
+                      className="text-neutral-400 group-hover:text-stone-100"
+                    />
+                  </span>
+                  <span className="text-[13px] leading-5 transition-colors group-hover:text-neutral-300">
+                    {summary}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 text-[13px]">
+            <Anchor href="https://json.andrs.me">JSON formatter</Anchor> ·{" "}
+            <Anchor href="https://sc.andrs.me">salary calculator</Anchor>
+          </p>
+        </div>
+      </section>
+      <section className={row}>
+        <h2 className="text-neutral-100">
+          <Link
+            className="inline-flex items-center gap-1 hover:underline underline-offset-4"
+            href="/blog"
+          >
+            writing <span aria-hidden="true">→</span>
+          </Link>
+        </h2>
+        <div className="-my-2">
           <BlogList length={3} />
         </div>
       </section>
-
-      <section className="mt-12">
-        <h2 className="mt-12 text-neutral-100">reach</h2>
-        <div className="mt-2 flex flex-wrap gap-2">
-          <span className="whitespace-nowrap">
-            <span>connect on </span>
-            <Anchor href="https://x.com/andresmarpz" target="_blank">
-              {"𝕏"}
-            </Anchor>
-            <span className="mx-1 text-neutral-400/50">·</span>
-            <Anchor href="https://github.com/andresmarpz" target="_blank">
-              GitHub
-            </Anchor>
-            <span className="mx-1 text-neutral-400/50">·</span>
-            <Anchor href="https://linkedin.com/in/andresmarpz" target="_blank">
-              LinkedIn
-            </Anchor>
+      <section className={row}>
+        <h2 className="text-neutral-100">contact</h2>
+        <div className="flex flex-wrap gap-x-5 gap-y-3">
+          <span className="w-full sm:w-auto">
+            <Anchor href="mailto:hello@andrs.me">hello@andrs.me</Anchor>
           </span>
-          <span>
-            — or send me an email at{" "}
-            <Anchor href="mailto:hello@andrs.me" target="_blank">
-              hello@andrs.me
-            </Anchor>
-          </span>
+          <Anchor href="https://github.com/andresmarpz">GitHub</Anchor>
+          <Anchor href="https://linkedin.com/in/andresmarpz">LinkedIn</Anchor>
+          <Anchor href="https://x.com/andresmarpz">X</Anchor>
+          <Anchor href="/cv">résumé</Anchor>
         </div>
       </section>
     </main>
