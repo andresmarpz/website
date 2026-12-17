@@ -10,11 +10,11 @@ export default async function ViewCounter({ slug }: Props) {
 
   cacheLife({ stale: 5, revalidate: 30, expire: 600 });
 
-  const views = (await getPostViews(slug)) ?? 0;
-
+  const views = await getPostViews(slug);
+  if (views === null) return null;
   return (
-    <span className="animation-fill-mode-both animate-slideFadeUp">
-      {views} views
+    <span>
+      {views} {views === 1 ? "view" : "views"} ·{" "}
     </span>
   );
 }

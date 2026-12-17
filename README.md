@@ -6,21 +6,22 @@ My personal site and blog, built with Next.js, TypeScript, Tailwind CSS and MDX.
 
 ## Run locally
 
-Install [Bun](https://bun.sh/) and create an empty [Neon](https://neon.com/) database for blog view counts.
+Install [Bun](https://bun.sh/).
 
 ```sh
 bun install
-cp .env.example .env
+bun run dev
 ```
 
-Set `STORAGE_DATABASE_URL` in `.env` to the Neon connection string. Then apply the migration and start the site:
+Open [localhost:3000](http://localhost:3000). View counts are hidden until you configure a database.
+
+For blog views, copy `.env.example` to `.env`, set `STORAGE_DATABASE_URL` to an empty [Neon](https://neon.com/) database, then apply the migration and restart the site:
 
 ```sh
 bunx drizzle-kit migrate
 bun run dev
 ```
 
-Open [localhost:3000](http://localhost:3000).
 
 ## License
 

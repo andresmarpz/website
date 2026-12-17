@@ -15,7 +15,7 @@ export default async function BlogItem({ title, slug, date }: Props) {
       <Link
         href={`/blog/${slug}`}
         className={cn(
-          "group flex items-center justify-between gap-1",
+          "group flex flex-wrap items-center justify-between gap-1",
           "hover:outline-[0.5px] outline-offset-[6px] hover:outline-neutral-600/50 hover:[&>h3]:text-white hover:[&>span]:text-white border-0",
           "relative",
         )}
@@ -42,17 +42,12 @@ export default async function BlogItem({ title, slug, date }: Props) {
 
         <span
           className={
-            "ml-1 flex items-center gap-1 whitespace-nowrap transition-colors text-stone-400"
+            "text-[13px] flex items-center gap-1 whitespace-nowrap transition-colors text-stone-400"
           }
         >
-          <Suspense
-            fallback={
-              <div className="h-[2px] w-[80px] bg-linear-to-r from-transparent via-slate-400 to-transparent opacity-20" />
-            }
-          >
+          <Suspense fallback={null}>
             <ViewCounter slug={slug} />
           </Suspense>
-          •
           <span>
             {date &&
               new Date(date).toLocaleDateString("en-US", {

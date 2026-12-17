@@ -1,4 +1,6 @@
+import { db } from "~/db";
 import { getPost } from "~/lib/get-post";
+import ViewTracker from "./view-tracker";
 
 export default async function Post({ slug }: { slug: string }) {
   "use cache";
@@ -17,9 +19,10 @@ export default async function Post({ slug }: { slug: string }) {
       <h1 className="font-medium text-stone-100 [font-feature-settings:'kern','calt','case']">
         {metadata.title}
       </h1>
-      <time className="mb-10 block text-[13px] text-neutral-500">{date}</time>
+      <time className="mb-10 block text-[13px] text-neutral-400">{date}</time>
 
       <Component />
+      {db && <ViewTracker slug={slug} />}
     </article>
   );
 }

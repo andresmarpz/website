@@ -5,5 +5,5 @@ import * as schema from "./schema";
 
 config({ path: ".env" });
 
-const sql = neon(process.env.STORAGE_DATABASE_URL as string);
-export const db = drizzle({ client: sql, schema });
+const url = process.env.STORAGE_DATABASE_URL;
+export const db = url ? drizzle({ client: neon(url), schema }) : null;
